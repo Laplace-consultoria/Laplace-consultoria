@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pré-visualizar análise · Laplace Consultoria</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="../assets/imagens/marca/favicon.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=PT+Serif:wght@400;700&family=Roboto+Condensed:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/laplace.css" />
+  <link rel="stylesheet" href="./analises.css" />
+</head>
+<body data-pagina="analises">
+  <header class="topo"></header>
+
+  <section class="hero-analises" style="padding-bottom:40px">
+    <div class="container" style="grid-template-columns:1fr">
+      <div>
+        <span class="rotulo">Área do time</span>
+        <h1>Pré-visualize a sua análise</h1>
+        <p>Arraste o seu arquivo <code>.json</code> aqui para ver exatamente como ele vai aparecer no site e conferir se há erros. Nada é enviado para a internet: tudo acontece no seu navegador.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="container" style="padding:40px 0 20px">
+    <div class="guia">
+      <div><b>1</b><h3>Baixe o modelo</h3>
+        <a href="./modelo/modelo-analise.json" download>modelo-analise.json</a> tem todos os tipos de bloco: texto, gráficos, tabela, imagem e conclusão. Apague o que não usar.</div>
+      <div><b>2</b><h3>Preencha e confira aqui</h3>
+        Edite no VS Code ou em qualquer editor de texto. Salve como <code>AAAA-MM-tema-curto.json</code>, por exemplo <code>2026-12-preco-cesta-basica.json</code>.</div>
+      <div><b>3</b><h3>Envie para a diretoria</h3>
+        Sem erros na prévia? Mande o arquivo (e as imagens, se houver). Ele entra em <code>analises/arquivos/</code> e aparece no site sozinho.</div>
+    </div>
+
+    <label class="soltar" id="soltar" style="display:block;margin-top:28px">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+      <b>Solte o arquivo .json aqui</b>
+      <span>ou clique para escolher</span>
+      <input type="file" id="arquivo" accept=".json,application/json" hidden />
+    </label>
+    <p style="text-align:center;margin-top:14px;font-size:.9rem">
+      Sem arquivo ainda? <a href="#" id="ver-modelo">Ver o modelo pré-visualizado</a>
+    </p>
+    <div id="relatorio"></div>
+  </div>
+
+  <div id="previa" class="container"></div>
+
+  <footer class="rodape"></footer>
+
+  <script src="./vendor/chart.umd.min.js"></script>
+  <script src="./painel.js"></script>
+  <script src="../assets/js/site.js"></script>
+  <script>
+  (function () {
+    var LA = window.LaplaceAnalises;
+    var rel = document.getElementById('relatorio');
+    var previa = document.getElementById('previa');
+
+    function lista(itens) { return '<ul>' + itens.map(function (t) { return '<li>' + LA.esc(t) + '</li>'; }).join('') + '</ul>'; }
+
+    function mostrar(texto, nomeArquivo) {
+      var a;
+      try { a = JSON.parse(texto); }
+      catch (e) {
+        var m = /position (\d+)/.exec(e.message), onde = '';
+        if (m) { var antes = texto.slice(0, +m[1]); onde = ' (linha ' + antes.split('\n').length + ')'; }
+        rel.innerHTML = '<div class="relatorio erro"><b>O arquivo não é um JSON válido' + onde + '.</b> Confira vírgulas, aspas e chaves. Dica: cole o conteúdo em jsonlint.com para achar o erro.<br><small>' + LA.esc(e.message) + '</small></div>';
+        previa.innerHTML = '';
+        return;
+      }
+      var v = LA.validar(a), html = '';
+      if (nomeArquivo && !/^\d{4}-\d{2}-[a-z0-9-]+\.json$/.test(nomeArquivo)) {
+        v.avisos.unshift('Nome do arquivo "' + nomeArquivo + '" fora do padrão. Use AAAA-MM-tema-curto.json (minúsculas, sem acento e sem espaço).');
+      }
+      if (nomeArquivo && a.mes && nomeArquivo.slice(0, 7) !== a.mes && /^\d{4}-\d{2}/.test(nomeArquivo)) {
+        v.avisos.push('O mês no nome do arquivo (' + nomeArquivo.slice(0, 7) + ') é diferente do campo "mes" (' + a.mes + ').');
+      }
+      if (v.erros.length) html += '<div class="relatorio erro"><b>' + v.erros.length + (v.erros.length > 1 ? ' erros' : ' erro') + ' para corrigir. Com erro, a análise não aparece no site:</b>' + lista(v.erros) + '</div>';
+      if (v.avisos.length) html += '<div class="relatorio aviso"><b>Sugestões:</b>' + lista(v.avisos) + '</div>';
+      if (!v.erros.length) html += '<div class="relatorio ok"><b>Tudo certo!</b> Abaixo está a análise como vai aparecer no site.' + (v.avisos.length ? ' As sugestões acima são opcionais.' : '') + '</div>';
+      rel.innerHTML = html;
+
+      a._id = (nomeArquivo || 'previa').replace(/\.json$/, '');
+      try { LA.renderizarDetalhe(previa, a, {}); }
+      catch (e) { previa.innerHTML = '<div class="relatorio erro">Não foi possível desenhar a prévia: ' + LA.esc(e.message) + '</div>'; }
+      setTimeout(function () { rel.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50);
+    }
+
+    function ler(arquivo) {
+      if (!arquivo) return;
+      var r = new FileReader();
+      r.onload = function () { mostrar(String(r.result).replace(/^﻿/, ''), arquivo.name); };
+      r.readAsText(arquivo, 'utf-8');
+    }
+
+    var zona = document.getElementById('soltar');
+    document.getElementById('arquivo').addEventListener('change', function (e) { ler(e.target.files[0]); e.target.value = ''; });
+    ['dragenter', 'dragover'].forEach(function (ev) { zona.addEventListener(ev, function (e) { e.preventDefault(); zona.classList.add('sobre'); }); });
+    ['dragleave', 'drop'].forEach(function (ev) { zona.addEventListener(ev, function (e) { e.preventDefault(); zona.classList.remove('sobre'); }); });
+    zona.addEventListener('drop', function (e) { ler(e.dataTransfer.files[0]); });
+    document.getElementById('ver-modelo').addEventListener('click', function (e) {
+      e.preventDefault();
+      fetch('./modelo/modelo-analise.json').then(function (r) { return r.text(); }).then(function (t) { mostrar(t, null); });
+    });
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+[
+  {
+    "slug": "quarto-no-r",
+    "titulo": "Introdução ao Quarto no R",
+    "data": "2026-11-28",
+    "horario": "9h às 13h",
+    "local": "UFU, Campus Santa Mônica",
+    "carga_horaria": "4 horas",
+    "publico": "Iniciantes: não é preciso já ter usado o R",
+    "ministrantes": [
+      "Prof. Matheus Guerrero"
+    ],
+    "resumo": "Aprenda a criar relatórios e apresentações organizados e profissionais com o Quarto no R.",
+    "descricao": "Minicurso feito em parceria com o Prof. Matheus Guerrero e pensado para quem nunca tinha aberto o R.\n\nUsando uma base de dados com medidas de pinguins, a turma montou um relatório em HTML, um relatório em PDF e uma apresentação de slides com gráficos interativos, todos a partir do **mesmo arquivo**. Teve emissão de certificados e coffee break.",
+    "extras": [
+      "Certificado de participação",
+      "Coffee break"
+    ],
+    "proxima_turma": {
+      "data": "",
+      "horario": "",
+      "local": "",
+      "inscricao": ""
+    },
+    "capa": "fotos/minicursos/quarto-no-r/01-turma.jpg",
+    "capa_posicao": "center 30%",
+    "fotos": [
+      {
+        "arquivo": "fotos/minicursos/quarto-no-r/01-turma.jpg",
+        "legenda": "A turma com o Prof. Matheus Guerrero e a equipe da Laplace",
+        "posicao": "center 30%"
+      },
+      {
+        "arquivo": "fotos/minicursos/quarto-no-r/02-laboratorio.jpg",
+        "legenda": "Manhã de prática no laboratório de informática",
+        "posicao": "center 60%"
+      },
+      {
+        "arquivo": "fotos/minicursos/quarto-no-r/03-praticando.jpg",
+        "legenda": "Mão na massa: do arquivo Quarto ao relatório",
+        "posicao": "center 65%"
+      },
+      {
+        "arquivo": "fotos/minicursos/quarto-no-r/04-pierre-coffee-break.jpg",
+        "legenda": "O Pierre de pelúcia marcou presença no coffee break",
+        "posicao": "center 35%"
+      },
+      {
+        "arquivo": "fotos/minicursos/quarto-no-r/05-divulgacao.jpg",
+        "legenda": "Arte de divulgação do minicurso",
+        "posicao": "center 30%"
+      }
+    ],
+    "modulos": [
+      {
+        "titulo": "Primeiros passos no R",
+        "topicos": [
+          "R e RStudio do zero, para quem nunca abriu o R",
+          "Explorando uma base de dados de medidas de pinguins"
+        ]
+      },
+      {
+        "titulo": "Relatório em HTML",
+        "topicos": [
+          "Escrever texto, código e gráficos em um único arquivo Quarto",
+          "Gerar o relatório em HTML"
+        ]
+      },
+      {
+        "titulo": "Relatório em PDF",
+        "topicos": [
+          "O mesmo arquivo, agora em PDF"
+        ]
+      },
+      {
+        "titulo": "Apresentação de slides",
+        "topicos": [
+          "Slides gerados a partir do mesmo arquivo",
+          "Gráficos interativos na apresentação"
+        ]
+      }
+    ],
+    "materiais": []
+  },
+  {
+    "slug": "calculadora-cientifica",
+    "titulo": "Desvendando a Calculadora Científica",
+    "local": "IME-UFU, Uberlândia",
+    "carga_horaria": "3 horas",
+    "publico": "Qualquer estudante da UFU",
+    "resumo": "Aprenda a usar os principais recursos da calculadora científica para resolver problemas matemáticos com eficiência e precisão.",
+    "descricao": "Cada tópico do minicurso traz o conceito, as teclas da calculadora e um exemplo prático. No fim, a turma resolve exercícios guiados que juntam vários recursos: raiz e fatorial, trigonometria, frações, estatística descritiva e regressão com memória.",
+    "proxima_turma": {
+      "data": "",
+      "horario": "",
+      "local": "",
+      "inscricao": ""
+    },
+    "capa": "fotos/minicursos/calculadora-cientifica/01-explicando-estatistica.jpg",
+    "fotos": [
+      {
+        "arquivo": "fotos/minicursos/calculadora-cientifica/02-abertura.jpg",
+        "legenda": "Abertura do minicurso no IME"
+      },
+      {
+        "arquivo": "fotos/minicursos/calculadora-cientifica/01-explicando-estatistica.jpg",
+        "legenda": "Estatística descritiva na calculadora: média e dispersão",
+        "posicao": "center 32%"
+      },
+      {
+        "arquivo": "fotos/minicursos/calculadora-cientifica/03-exercicios.jpg",
+        "legenda": "Hora dos exercícios: tirando dúvidas na turma",
+        "posicao": "center 45%"
+      }
+    ],
+    "modulos": [
+      {
+        "titulo": "Potências e raízes",
+        "topicos": [
+          "Teclas ^ (ou yˣ), x² e EXP para notação científica",
+          "Raiz quadrada, cúbica e de qualquer índice",
+          "Cuidado com expoentes negativos e raízes de números negativos"
+        ]
+      },
+      {
+        "titulo": "Parênteses e ordem das operações",
+        "topicos": [
+          "Prioridade: parênteses, potências, multiplicação e divisão, soma e subtração",
+          "Como os parênteses mudam o resultado de uma expressão"
+        ]
+      },
+      {
+        "titulo": "Logaritmos",
+        "topicos": [
+          "LOG (base 10) e LN (base e)",
+          "Antilogaritmo com eˣ",
+          "Aplicações: pH, decibéis e meia-vida"
+        ]
+      },
+      {
+        "titulo": "Seno e cosseno",
+        "topicos": [
+          "SIN, COS e suas inversas (arco-seno e arco-cosseno)",
+          "Modo graus (DEG) ou radianos (RAD)",
+          "Valores dos ângulos notáveis"
+        ]
+      },
+      {
+        "titulo": "Frações",
+        "topicos": [
+          "Frações simples e mistas (a b/c)",
+          "Conversão entre fração imprópria e mista",
+          "Tecla S⟺D: fração ou decimal"
+        ]
+      },
+      {
+        "titulo": "Memória e variáveis",
+        "topicos": [
+          "STO e RCL para guardar e recuperar valores",
+          "M+, M−, MR e MC",
+          "Guardar constantes e resultados intermediários"
+        ]
+      },
+      {
+        "titulo": "Estatística descritiva",
+        "topicos": [
+          "Modo STAT de 1 variável",
+          "Média, desvio padrão e variância (amostral e populacional)",
+          "Somatórios Σx e Σx² e número de elementos"
+        ]
+      },
+      {
+        "titulo": "Regressão linear e correlação",
+        "topicos": [
+          "Modo STAT A+BX",
+          "Coeficientes a e b da reta y = a + bx",
+          "Coeficiente de correlação r"
+        ]
+      }
+    ],
+    "materiais": [],
+    "capa_posicao": "center 32%"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "slug": "copa-e-dados",
+    "tipo": "publico",
+    "nome": "Copa & Dados",
+    "area": "Esportes",
+    "resumo": "Painel interativo com estatísticas da Copa do Mundo: desempenho das seleções, resultados e números das partidas.",
+    "descricao": "A Laplace une ciência, inovação e o esporte mais popular do mundo. Transformamos números brutos das partidas em informação estratégica, mostrando na prática como a modelagem matemática e a estatística podem mapear o desempenho de seleções, prever resultados e automatizar a coleta de estatísticas.",
+    "link": "https://dashboard.laplacejunior.com.br",
+    "incorporar": true,
+    "pierre": "pierre-futebol",
+    "pagina_extra": {
+      "nome": "Página do projeto Copa & Dados",
+      "link": "../projetoCopa/Copa_e_Dados_Laplace.html"
+    }
+  }
+]

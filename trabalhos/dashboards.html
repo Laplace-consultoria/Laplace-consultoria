@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboards · Laplace Consultoria</title>
+  <meta name="description" content="Dashboards desenvolvidos pela Laplace Consultoria: painéis públicos com acesso completo e depoimentos de clientes." />
+  <meta name="theme-color" content="#0F2F56" />
+  <meta property="og:title" content="Dashboards · Laplace Consultoria" />
+  <meta property="og:description" content="Dashboards desenvolvidos pela Laplace Consultoria: painéis públicos com acesso completo e depoimentos de clientes." />
+  <meta property="og:image" content="https://laplacejunior.com.br/assets/imagens/logo-completa.png" />
+  <link rel="icon" href="../assets/imagens/marca/favicon.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=PT+Serif:wght@400;700&family=Roboto+Condensed:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/laplace.css" />
+  <link rel="stylesheet" href="../analises/analises.css" />
+  <link rel="stylesheet" href="./trabalhos.css" />
+</head>
+<body data-pagina="dashboards" data-titulo="Dashboards · Laplace Consultoria">
+  <header class="topo"></header>
+
+  <main>
+    <div id="vista-lista">
+      <section class="hero-trab hero-trab--grade">
+        <div class="container">
+          <div class="texto">
+            <span class="rotulo">Nossos trabalhos · Dashboards</span>
+            <h1>Painéis que transformam dados em decisões</h1>
+            <p>Explore nossos dashboards públicos com acesso completo. Os projetos feitos para empresas são confidenciais: deles mostramos o cliente e o que ele achou do trabalho.</p>
+          </div>
+          <img class="pierre-hero" src="../assets/imagens/pierre/pierre-stonks.webp" alt="Pierre, o mascote da Laplace, ao lado de um gráfico subindo" />
+        </div>
+      </section>
+      <section class="secao-trab">
+        <div class="container">
+          <div class="cabeca-secao"><span class="rotulo">Acesso livre</span><h2>Dashboards públicos</h2><p>Clique para abrir o painel completo, aqui mesmo no site.</p></div>
+          <div id="grade"><div class="vazio">Carregando…</div></div>
+        </div>
+      </section>
+      <section class="secao-trab secao--nevoa" style="background:var(--nevoa)">
+        <div class="container">
+          <div class="cabeca-secao"><span class="rotulo">Projetos para empresas</span><h2>O que nossos clientes dizem</h2></div>
+          <div id="grade-privados"></div>
+        </div>
+      </section>
+    </div>
+    <div id="conteudo" class="container" hidden></div>
+  </main>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-label="Foto ampliada">
+    <button class="lb-fechar" aria-label="Fechar">×</button>
+    <button class="lb-ant" aria-label="Foto anterior">‹</button>
+    <figure><img alt="" /><p></p></figure>
+    <button class="lb-prox" aria-label="Próxima foto">›</button>
+  </div>
+
+  <footer class="rodape"></footer>
+  <script src="../assets/js/site.js"></script>
+  <script src="./trabalhos.js"></script>
+</body>
+</html>

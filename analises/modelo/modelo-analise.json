@@ -1,0 +1,148 @@
+{
+  "titulo": "Título curto e direto da análise",
+  "autores": [
+    "Nome Sobrenome",
+    "Outra Pessoa"
+  ],
+  "mes": "2026-12",
+  "area": "Educação",
+  "tags": [
+    "palavra-chave",
+    "outra"
+  ],
+  "resumo": "Uma ou duas frases dizendo a principal descoberta. Aparece no cartão e no topo da análise (até 280 caracteres).",
+  "fonte": "Nome da fonte dos dados, ano (ex.: IBGE, 2025)",
+  "metodologia": "Opcional: como os dados foram coletados e tratados, em uma frase.",
+  "capa": "",
+  "destaques": [
+    {
+      "valor": "72%",
+      "rotulo": "Número principal",
+      "detalhe": "explicação curta"
+    },
+    {
+      "valor": "R$ 1.250",
+      "rotulo": "Segundo número",
+      "detalhe": "por mês"
+    },
+    {
+      "valor": "3,4",
+      "rotulo": "Terceiro número",
+      "detalhe": "média"
+    }
+  ],
+  "secoes": [
+    {
+      "tipo": "texto",
+      "titulo": "Contexto",
+      "conteudo": "Parágrafos separados por linha em branco.\n\nUse **negrito**, *itálico* e ==grifo turquesa== (um por análise).\n\n- Listas começam com hífen\n- Cada item em uma linha"
+    },
+    {
+      "tipo": "grafico",
+      "grafico": "barras",
+      "titulo": "Título do gráfico",
+      "descricao": "Opcional: uma frase dizendo o que olhar no gráfico.",
+      "rotulos": [
+        "Categoria A",
+        "Categoria B",
+        "Categoria C"
+      ],
+      "series": [
+        {
+          "nome": "2025",
+          "valores": [
+            10,
+            20,
+            30
+          ]
+        },
+        {
+          "nome": "2026",
+          "valores": [
+            12,
+            18,
+            35
+          ]
+        }
+      ],
+      "eixo_x": "",
+      "eixo_y": "Quantidade",
+      "formato": "numero",
+      "casas": 0,
+      "fonte": "Fonte específica deste gráfico (opcional se igual à geral)",
+      "nota": "Opcional: observação, ex.: valores arredondados."
+    },
+    {
+      "tipo": "grafico",
+      "grafico": "dispersao",
+      "titulo": "Exemplo de dispersão",
+      "series": [
+        {
+          "nome": "Observações",
+          "pontos": [
+            [
+              1,
+              2.1
+            ],
+            [
+              2,
+              3.9
+            ],
+            [
+              3,
+              6.2
+            ]
+          ]
+        }
+      ],
+      "eixo_x": "Variável X",
+      "eixo_y": "Variável Y",
+      "formato": "decimal",
+      "casas": 1
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Título da tabela",
+      "colunas": [
+        "Grupo",
+        "n",
+        "Média"
+      ],
+      "linhas": [
+        [
+          "Grupo 1",
+          40,
+          7.25
+        ],
+        [
+          "Grupo 2",
+          38,
+          6.8
+        ]
+      ],
+      "formatos": [
+        null,
+        {
+          "formato": "numero",
+          "casas": 0
+        },
+        {
+          "formato": "decimal",
+          "casas": 2
+        }
+      ]
+    },
+    {
+      "tipo": "imagem",
+      "titulo": "Figura gerada no R/Python (opcional)",
+      "arquivo": "imagens/nome-da-figura.png",
+      "descricao": "Descrição da imagem para quem não enxerga",
+      "legenda": "Legenda que aparece embaixo"
+    },
+    {
+      "tipo": "destaque",
+      "titulo": "Conclusão",
+      "conteudo": "A mensagem principal da análise em uma ou duas frases."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Palestras · Laplace Consultoria</title>
+  <meta name="description" content="Palestras da Laplace Consultoria sobre Matemática, Estatística e Ciência de Dados." />
+  <meta name="theme-color" content="#0F2F56" />
+  <meta property="og:title" content="Palestras · Laplace Consultoria" />
+  <meta property="og:description" content="Palestras da Laplace Consultoria sobre Matemática, Estatística e Ciência de Dados." />
+  <meta property="og:image" content="https://laplacejunior.com.br/assets/imagens/logo-completa.png" />
+  <link rel="icon" href="../assets/imagens/marca/favicon.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=PT+Serif:wght@400;700&family=Roboto+Condensed:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/laplace.css" />
+  <link rel="stylesheet" href="../analises/analises.css" />
+  <link rel="stylesheet" href="./trabalhos.css" />
+</head>
+<body data-pagina="palestras" data-titulo="Palestras · Laplace Consultoria">
+  <header class="topo"></header>
+
+  <main>
+    <div id="vista-lista">
+      <section class="hero-trab hero-trab--palco">
+        <div class="container">
+          <div class="texto">
+            <span class="rotulo rotulo--claro">Nossos trabalhos · Palestras</span>
+            <h1>Dados e ciência no palco</h1>
+            <p>Os temas que levamos a eventos, escolas e empresas, com um resumo do que foi abordado e fotos de cada palestra.</p>
+          </div>
+          <img class="pierre-hero" src="../assets/imagens/pierre/pierre-apresentando.webp" alt="Pierre, o mascote da Laplace, apresentando" />
+        </div>
+      </section>
+      <section class="secao-trab">
+        <div class="container">
+          <div class="cabeca-secao"><span class="rotulo">Todas as palestras</span><h2>Temas que já apresentamos</h2></div>
+          <div id="grade"><div class="vazio">Carregando…</div></div>
+        </div>
+      </section>
+    </div>
+    <div id="conteudo" class="container" hidden></div>
+  </main>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-label="Foto ampliada">
+    <button class="lb-fechar" aria-label="Fechar">×</button>
+    <button class="lb-ant" aria-label="Foto anterior">‹</button>
+    <figure><img alt="" /><p></p></figure>
+    <button class="lb-prox" aria-label="Próxima foto">›</button>
+  </div>
+
+  <footer class="rodape"></footer>
+  <script src="../assets/js/site.js"></script>
+  <script src="./trabalhos.js"></script>
+</body>
+</html>

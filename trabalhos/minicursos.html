@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minicursos · Laplace Consultoria</title>
+  <meta name="description" content="Minicursos de Matemática e Estatística oferecidos pela Laplace Consultoria, Empresa Júnior do IME-UFU." />
+  <meta name="theme-color" content="#0F2F56" />
+  <meta property="og:title" content="Minicursos · Laplace Consultoria" />
+  <meta property="og:description" content="Minicursos de Matemática e Estatística oferecidos pela Laplace Consultoria, Empresa Júnior do IME-UFU." />
+  <meta property="og:image" content="https://laplacejunior.com.br/assets/imagens/logo-completa.png" />
+  <link rel="icon" href="../assets/imagens/marca/favicon.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=PT+Serif:wght@400;700&family=Roboto+Condensed:wght@400;600&family=Caveat:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/laplace.css" />
+  <link rel="stylesheet" href="../analises/analises.css" />
+  <link rel="stylesheet" href="./trabalhos.css" />
+</head>
+<body data-pagina="minicursos" data-titulo="Minicursos · Laplace Consultoria">
+  <header class="topo"></header>
+
+  <main>
+    <div id="vista-lista">
+      <section class="hero-trab hero-trab--lousa">
+        <span class="giz" style="left:52%;top:18%">∫ f(x) dx</span>
+        <div class="container">
+          <div class="texto">
+            <span class="rotulo rotulo--claro">Nossos trabalhos · Minicursos</span>
+            <h1>Matemática ensinada de um jeito que fica</h1>
+            <p>Minicursos pensados por estudantes para estudantes, escolas e empresas. Veja o que ensinamos em cada um, com fotos dos encontros.</p>
+          </div>
+          <img class="pierre-hero" src="../assets/imagens/pierre/pierre-calculando.webp" alt="Pierre, o mascote da Laplace, resolvendo integrais" />
+        </div>
+      </section>
+      <section class="secao-trab">
+        <div class="container">
+          <div class="cabeca-secao"><span class="rotulo">Todos os minicursos</span><h2>Escolha um minicurso</h2></div>
+          <div id="grade"><div class="vazio">Carregando…</div></div>
+        </div>
+      </section>
+    </div>
+    <div id="conteudo" class="container" hidden></div>
+  </main>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-label="Foto ampliada">
+    <button class="lb-fechar" aria-label="Fechar">×</button>
+    <button class="lb-ant" aria-label="Foto anterior">‹</button>
+    <figure><img alt="" /><p></p></figure>
+    <button class="lb-prox" aria-label="Próxima foto">›</button>
+  </div>
+
+  <footer class="rodape"></footer>
+  <script src="../assets/js/site.js"></script>
+  <script src="./trabalhos.js"></script>
+</body>
+</html>

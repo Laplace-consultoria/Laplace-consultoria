@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Análises · Laplace Consultoria</title>
+  <meta name="description" content="Análises de dados feitas pelo time da Laplace Consultoria, Empresa Júnior de Matemática e Estatística da UFU." />
+  <meta name="theme-color" content="#0F2F56" />
+  <meta property="og:title" content="Laplace Análises" />
+  <meta property="og:description" content="Análises de dados interativas feitas pelo time da Laplace Consultoria." />
+  <meta property="og:image" content="https://laplacejunior.com.br/assets/imagens/logo-completa.png" />
+
+  <link rel="icon" href="../assets/imagens/marca/favicon.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=PT+Serif:wght@400;700&family=Roboto+Condensed:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/laplace.css" />
+  <link rel="stylesheet" href="./analises.css" />
+</head>
+<body data-pagina="analises">
+
+  <header class="topo"></header>
+
+  <main id="app">
+    <!-- Lista -->
+    <div id="vista-lista">
+      <section class="hero-analises">
+        <div class="container">
+          <div>
+            <span class="rotulo">Laplace Análises</span>
+            <h1>Dados explicados por quem <span class="grifo">entende</span></h1>
+            <p>Todo mês, membros da Laplace escolhem um tema, coletam os dados e contam o que eles mostram. Filtre por mês, área ou autor e interaja com os gráficos.</p>
+            <div class="resumo-numeros" id="resumo-numeros"></div>
+          </div>
+          <div class="pierre-mini" aria-hidden="true">
+            <img src="../assets/imagens/pierre/pierre-pensando.webp" alt="" />
+          </div>
+        </div>
+      </section>
+
+      <div class="filtros">
+        <div class="container">
+          <label class="campo-busca">
+            <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+            <input id="f-busca" type="search" placeholder="Buscar por tema, palavra ou autor…" aria-label="Buscar análises" />
+          </label>
+          <select id="f-ano" aria-label="Filtrar por ano"><option value="">Todos os anos</option></select>
+          <select id="f-autor" aria-label="Filtrar por autor"><option value="">Todos os autores</option></select>
+          <select id="f-ordem" aria-label="Ordenar">
+            <option value="recentes">Mais recentes</option>
+            <option value="antigas">Mais antigas</option>
+            <option value="az">Título (A–Z)</option>
+          </select>
+          <button class="limpar" id="f-limpar" hidden>Limpar filtros</button>
+        </div>
+      </div>
+
+      <div class="container" style="padding-bottom:80px">
+        <div class="chips" id="f-areas" role="group" aria-label="Filtrar por área"></div>
+        <div id="resultado"><div class="sem-resultado">Carregando análises…</div></div>
+      </div>
+    </div>
+
+    <!-- Detalhe -->
+    <div id="vista-detalhe" class="container" hidden></div>
+  </main>
+
+  <footer class="rodape"></footer>
+
+  <script src="./vendor/chart.umd.min.js"></script>
+  <script src="./painel.js"></script>
+  <script src="../assets/js/site.js"></script>
+  <script>
+  (function () {
+    var LA = window.LaplaceAnalises;
+    var $ = function (id) { return document.getElementById(id); };
+    var todas = [];
+    var estado = { busca: '', ano: '', autor: '', area: '', ordem: 'recentes' };
+
+    function preencherFiltros() {
+      var anos = {}, autores = {}, areas = {};
+      todas.forEach(function (a) {
+        anos[(a.mes || '').slice(0, 4)] = 1;
+        LA.listaAutores(a.autores).forEach(function (n) { autores[n] = 1; });
+        areas[a.area] = (areas[a.area] || 0) + 1;
+      });
+      Object.keys(anos).sort().reverse().forEach(function (y) { $('f-ano').insertAdjacentHTML('beforeend', '<option>' + LA.esc(y) + '</option>'); });
+      Object.keys(autores).sort(function (x, y) { return x.localeCompare(y, 'pt-BR'); }).forEach(function (n) { $('f-autor').insertAdjacentHTML('beforeend', '<option>' + LA.esc(n) + '</option>'); });
+      var chips = '<button class="chip ativo" data-area="">Todas <small>' + todas.length + '</small></button>';
+      Object.keys(areas).sort(function (x, y) { return x.localeCompare(y, 'pt-BR'); }).forEach(function (ar) {
+        chips += '<button class="chip" data-area="' + LA.esc(ar) + '">' + LA.esc(ar) + ' <small>' + areas[ar] + '</small></button>';
+      });
+      $('f-areas').innerHTML = chips;
+
+      var meses = {}; todas.forEach(function (a) { meses[a.mes] = 1; });
+      $('resumo-numeros').innerHTML = todas.length ?
+        '<div><b>' + todas.length + '</b><span>análises publicadas</span></div>' +
+        '<div><b>' + Object.keys(autores).length + '</b><span>autores</span></div>' +
+        '<div><b>' + Object.keys(areas).length + '</b><span>áreas</span></div>' : '';
+    }
+
+    function filtrar() {
+      var b = LA.normalizar(estado.busca);
+      var lista = todas.filter(function (a) {
+        if (estado.ano && (a.mes || '').slice(0, 4) !== estado.ano) return false;
+        if (estado.area && a.area !== estado.area) return false;
+        if (estado.autor && LA.listaAutores(a.autores).indexOf(estado.autor) < 0) return false;
+        if (b) {
+          var alvo = LA.normalizar([a.titulo, a.resumo, a.area, (a.tags || []).join(' '), LA.listaAutores(a.autores).join(' ')].join(' '));
+          return b.split(/\s+/).every(function (p) { return alvo.indexOf(p) >= 0; });
+        }
+        return true;
+      });
+      if (estado.ordem === 'antigas') lista.sort(function (x, y) { return (x.mes || '').localeCompare(y.mes || ''); });
+      if (estado.ordem === 'az') lista.sort(function (x, y) { return String(x.titulo).localeCompare(String(y.titulo), 'pt-BR'); });
+      return lista;
+    }
+
+    function desenharLista() {
+      var lista = filtrar();
+      var ativo = estado.busca || estado.ano || estado.autor || estado.area || estado.ordem !== 'recentes';
+      $('f-limpar').hidden = !ativo;
+      var alvo = $('resultado');
+      if (!todas.length) { alvo.innerHTML = '<div class="sem-resultado"><b>As primeiras análises chegam em breve</b>Volte daqui a pouco.</div>'; return; }
+      if (!lista.length) { alvo.innerHTML = '<div class="sem-resultado"><b>Nenhuma análise encontrada</b>Tente outros termos ou limpe os filtros.</div>'; return; }
+
+      if (estado.ordem === 'az') {
+        alvo.innerHTML = '<div class="grupo-mes"><div class="grade-analises">' + lista.map(function (a) { return LA.htmlCartao(a, ''); }).join('') + '</div></div>';
+        return;
+      }
+      var grupos = [], porMes = {};
+      lista.forEach(function (a) { if (!porMes[a.mes]) { porMes[a.mes] = []; grupos.push(a.mes); } porMes[a.mes].push(a); });
+      alvo.innerHTML = grupos.map(function (m) {
+        var n = porMes[m].length;
+        return '<section class="grupo-mes"><h2>' + LA.esc(LA.nomeMes(m)) + ' <small>' + n + (n > 1 ? ' análises' : ' análise') + '</small></h2>' +
+          '<div class="grade-analises">' + porMes[m].map(function (a) { return LA.htmlCartao(a, ''); }).join('') + '</div></section>';
+      }).join('');
+    }
+
+    function rota() {
+      var id = decodeURIComponent(location.hash.replace(/^#/, ''));
+      var lista = $('vista-lista'), det = $('vista-detalhe');
+      if (!id) {
+        det.hidden = true; lista.hidden = false; document.title = 'Análises · Laplace Consultoria';
+        return;
+      }
+      var i = todas.findIndex(function (a) { return a._id === id; });
+      lista.hidden = true; det.hidden = false; window.scrollTo(0, 0);
+      if (i < 0) {
+        det.innerHTML = '<div class="analise"><a class="voltar" href="#">← Todas as análises</a><div class="sem-resultado"><b>Análise não encontrada</b>O link pode estar desatualizado.</div></div>';
+        return;
+      }
+      LA.renderizarDetalhe(det, todas[i], { voltar: '#', anterior: todas[i + 1], proxima: todas[i - 1] });
+      document.title = todas[i].titulo + ' · Laplace Análises';
+    }
+
+    $('f-busca').addEventListener('input', function (e) { estado.busca = e.target.value; desenharLista(); });
+    $('f-ano').addEventListener('change', function (e) { estado.ano = e.target.value; desenharLista(); });
+    $('f-autor').addEventListener('change', function (e) { estado.autor = e.target.value; desenharLista(); });
+    $('f-ordem').addEventListener('change', function (e) { estado.ordem = e.target.value; desenharLista(); });
+    $('f-areas').addEventListener('click', function (e) {
+      var c = e.target.closest('.chip'); if (!c) return;
+      estado.area = c.dataset.area;
+      document.querySelectorAll('#f-areas .chip').forEach(function (x) { x.classList.toggle('ativo', x === c); });
+      desenharLista();
+    });
+    $('f-limpar').addEventListener('click', function () {
+      estado = { busca: '', ano: '', autor: '', area: '', ordem: 'recentes' };
+      $('f-busca').value = ''; $('f-ano').value = ''; $('f-autor').value = ''; $('f-ordem').value = 'recentes';
+      document.querySelectorAll('#f-areas .chip').forEach(function (x, i) { x.classList.toggle('ativo', i === 0); });
+      desenharLista();
+    });
+    window.addEventListener('hashchange', rota);
+
+    LA.listar().then(function (lista) {
+      todas = lista;
+      preencherFiltros();
+      desenharLista();
+      rota();
+    });
+  })();
+  </script>
+</body>
+</html>

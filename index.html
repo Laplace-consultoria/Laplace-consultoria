@@ -3,161 +3,204 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <title>Laplace Consultoria - Análise de Dados e Estatística (UFU)</title>
-
-  <meta name="description" content="A Laplace Consultoria é a Empresa Júnior de Matemática e Estatística da UFU. Oferecemos soluções em análise de dados, modelagem estatística, automação e otimização." />
+  <title>Laplace Consultoria · Análise de Dados e Estatística (IME-UFU)</title>
+  <meta name="description" content="A Laplace Consultoria é a Empresa Júnior de Matemática e Estatística da UFU. Análise de dados, modelagem estatística, automação, pesquisas e otimização de processos." />
+  <meta name="theme-color" content="#0F2F56" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Laplace Consultoria - Análise de Dados (UFU)" />
-  <meta property="og:description" content="Empresa Júnior de Matemática e Estatística da UFU, especializada em análise de dados e otimização de processos." />
-  <meta property="og:image" content="https://laplace-consultoria.github.io/Laplace-consultoria/home/assets/imagens/logo-completa.png" />
-
+  <meta property="og:url" content="https://laplacejunior.com.br/" />
+  <meta property="og:title" content="Laplace Consultoria · Análise de Dados (UFU)" />
+  <meta property="og:description" content="Empresa Júnior de Matemática e Estatística da UFU. Transformamos dados em decisões." />
+  <meta property="og:image" content="https://laplacejunior.com.br/assets/imagens/logo-completa.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Laplace Consultoria - Análise de Dados (UFU)" />
-  <meta name="twitter:description" content="Empresa Júnior de Matemática e Estatística da UFU, especializada em análise de dados e otimização de processos." />
-  <meta name="twitter:image" content="https://laplace-consultoria.github.io/Laplace-consultoria/home/assets/imagens/logo-completa.png" />
 
-  <link rel="shortcut icon" href="./assets/imagens/favicon-16x16.png" type="image/x-icon" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-  
-  <link rel="stylesheet" href="./assets/style.css" />
+  <link rel="icon" href="./assets/imagens/marca/favicon.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=PT+Serif:wght@400;700&family=Roboto+Condensed:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/laplace.css" />
 </head>
-<body>
-  
-  <header>
-    <div id="logo">
-      <img src="./assets/imagens/logo-completa.png" alt="Logo da Laplace Consultoria" />
-      <h1>Laplace Consultoria</h1>
-    </div>
-    
-    <nav>
-      <a href="https://wa.me/553432309450" target="_blank"><i class="fa-brands fa-whatsapp"></i>Contato</a>
-      <a href="https://www.instagram.com/laplace.consultoria/" target="_blank"><i id="instagram" class="fa-brands fa-square-instagram"></i>Instagram</a>
-      <a href="https://www.linkedin.com/company/laplace-consultoria" target="_blank"><i id="linkedin" class="fa-brands fa-linkedin"></i>LinkedIn</a>
-    </nav>
-  </header>
+<body data-pagina="inicio">
+
+  <!-- ============ Cabeçalho ============ -->
+  <header class="topo"></header>
 
   <main>
-    <section id="projeto">
-      <h2>Sobre o projeto Laplace</h2>
-      <div class="content">
-        <p>
-          A Laplace Consultoria é a Empresa Júnior dos cursos de Matemática e
-          Estatística do Instituto de Matemática e Estatística (IME) da
-          Universidade Federal de Uberlândia (UFU). Formada e gerida por
-          estudantes de graduação, a Laplace tem como propósito aplicar o
-          conhecimento acadêmico na prática, unindo ciência, inovação e
-          impacto social. Fundada com base no empreendedorismo social e nos
-          princípios de ética, responsabilidade, transparência, cooperação e
-          eficiência, a Laplace atua como um espaço de aprendizado e
-          desenvolvimento, aproximando a universidade do mercado e da
-          comunidade.
-        </p>
+    <!-- ============ Hero ============ -->
+    <section class="hero">
+      <div class="container">
+        <div>
+          <span class="rotulo">Empresa Júnior · IME-UFU</span>
+          <h1>Transformamos dados em <span class="grifo">decisões</span></h1>
+          <p class="lead">Somos a Empresa Júnior de Matemática e Estatística da Universidade Federal de Uberlândia. Unimos rigor científico e linguagem simples para resolver problemas reais de empresas, escolas e da comunidade.</p>
+          <div class="acoes">
+            <a class="btn btn--destaque" href="#servicos">Conheça nossos serviços
+              <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn--contorno" href="./analises/index.html">Ver análises</a>
+          </div>
+        </div>
+
+        <div class="hero-arte" aria-hidden="true">
+          <div class="circulo"></div>
+          <div class="anel"></div>
+          <div class="anel anel--2"></div>
+          <img class="pierre" src="./assets/imagens/pierre/pierre-bandeira.webp" alt="" />
+          <div class="balao"><b>Olá!</b>Eu sou o Pierre, o mascote da Laplace.</div>
+        </div>
       </div>
     </section>
 
-    <section id="destaque-copa">
-      <h2>Iniciativa: Copa & Dados</h2>
-      <div class="content text-center">
-        <p>
-          Conheça nosso projeto especial onde aplicamos Estatística, Matemática Computacional e Ciência de Dados para analisar a Copa do Mundo. Transformamos números brutos das partidas em inteligência estratégica e previsões.
-        </p>
-        <a href="./projetoCopa/Copa_e_Dados_Laplace.html" class="btn-copa">Acessar o Projeto Copa & Dados</a>
+    <div class="valores" aria-label="Nossos valores">
+      <div class="container">
+        <span>Ética</span><span>Responsabilidade</span><span>Transparência</span><span>Cooperação</span><span>Eficiência</span>
+      </div>
+    </div>
+
+    <!-- ============ Sobre ============ -->
+    <section class="secao" id="sobre">
+      <div class="container sobre">
+        <div class="texto revela">
+          <span class="rotulo">Quem somos</span>
+          <h2 style="font-size:clamp(1.9rem,3.4vw,2.6rem);margin:10px 0 22px">Ciência aplicada, feita por estudantes</h2>
+          <p>A Laplace Consultoria é a Empresa Júnior dos cursos de Matemática e Estatística do Instituto de Matemática e Estatística (IME) da Universidade Federal de Uberlândia (UFU).</p>
+          <p>Formada e gerida por estudantes de graduação, a Laplace aplica o conhecimento acadêmico na prática, unindo ciência, inovação e impacto social. Somos um espaço de aprendizado e desenvolvimento que aproxima a universidade do mercado e da comunidade.</p>
+        </div>
+        <aside class="sobre-cartao revela">
+          <img src="./assets/imagens/marca/simbolo-nuvem.webp" alt="Símbolo da Laplace Consultoria" />
+          <ul>
+            <li><svg class="ico" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+              <span><b>Rigor.</b> Números, métodos e fontes sempre conferidos.</span></li>
+            <li><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>
+              <span><b>Didática.</b> Explicamos estatística de um jeito simples.</span></li>
+            <li><svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2 1-3.5 2-4 2 0 4 1.6 4 4"/></svg>
+              <span><b>Impacto.</b> Projetos com empresas, escolas e comunidade.</span></li>
+          </ul>
+        </aside>
       </div>
     </section>
 
-    <section id="servicos">
-      <h2>Serviços</h2>
-      <div class="servicos-items">
-        <div id="automacao_de_dados">
-          <img src="./assets/imagens/servicos/automacao_de_dados.jpg" alt="automação de dados" />
-          <h3>Automação de dados</h3>
-          <p>Integração de sistemas e automação de coleta de dados, incluindo webscraping, mineração e manutenção de DW.</p>
+    <!-- ============ Serviços ============ -->
+    <section class="secao secao--nevoa" id="servicos">
+      <div class="container">
+        <div class="cabeca-secao revela">
+          <span class="rotulo">O que fazemos</span>
+          <h2>Serviços</h2>
+          <p>Da coleta à decisão: soluções em dados, estatística e matemática sob medida para cada cliente.</p>
         </div>
-        
-        <div id="matematica_computacional">
-          <img src="./assets/imagens/servicos/matematica_computacional.png" alt="matemática computacional" />
-          <h3>Matemática computacional</h3>
-          <p>Desenvolvimento de ferramentas Matemáticas em Python, MATLAB, R, e Wolfram.</p>
-        </div>
-        
-        <div id="modelagem_estatisca">
-          <img src="./assets/imagens/servicos/modelagem_estatisca.png" alt="modelagem estatística" />
-          <h3>Modelagem Estatística e predição</h3>
-          <p>Métodos de regressão, machine learning e Redes Neurais para previsões.</p>
-        </div>
-        
-        <div id="matematica_cursos">
-          <img src="./assets/imagens/servicos/matematica_cursos.jpg" alt="cursos de matemática" />
-          <h3>Ministrar cursos</h3>
-          <p>Cursos voltados para o ensino de tópicos de Matemática, como álgebra, geometria, Estatística e probabilidade etc.</p>
-        </div>
-        
-        <div>
-          <img src="./assets/imagens/servicos/pesquisa.png" alt="mapa do Brasil feito de ícones de pessoas" />
-          <h3>Pesquisas de mercado e eleitorais</h3>
-          <p>Análise de cenários e da opinião pública para identificar percepções e tendências, fornecendo insights estratégicos.</p>
-        </div>
-        
-        <div>
-          <img src="./assets/imagens/servicos/experimeto_amostragem.png" alt="experimento e amostragem" />
-          <h3>Planejamento experimental e amostragem</h3>
-          <p>Definição de tamanhos amostrais e planejamento de experimentos.</p>
-        </div>
-        
-        <div>
-          <img src="./assets/imagens/servicos/otimizacao_de_processos.png" alt="otimização de processos" />
-          <h3>Otimização de processos</h3>
-          <p>Automação da coleta e unificação de dados de múltiplas fontes, criando uma base centralizada para análises.</p>
-        </div>
-        
-        <div>
-          <img src="./assets/imagens/servicos/oficinas_de_matematica.png" alt="Oficina de matemática" />
-          <h3>Oficinas de Matemática</h3>
-          <p>Jogos matemáticos para escolas e materiais interativos de cunho pedagógico.</p>
-        </div>
-        
-        <div>
-          <img src="./assets/imagens/servicos/curso_para_discente.png" alt="curso para discentes" />
-          <h3>Capacitação de docentes</h3>
-          <p>Cursos voltados à capacitação de professores do ensino básico, com foco em novas metodologias e tecnologias.</p>
+        <div class="grade-servicos">
+          <article class="servico revela"><img loading="lazy" src="./assets/imagens/servicos/web/automacao_de_dados.jpg" alt="" />
+            <div><h3>Automação de dados</h3><p>Integração de sistemas e automação da coleta de dados, incluindo web scraping, mineração e manutenção de data warehouse.</p></div></article>
+          <article class="servico revela"><img loading="lazy" src="./assets/imagens/servicos/web/modelagem_estatisca.jpg" alt="" />
+            <div><h3>Modelagem estatística e predição</h3><p>Métodos de regressão, machine learning e redes neurais para previsões.</p></div></article>
+          <article class="servico revela"><img loading="lazy" src="./assets/imagens/servicos/web/pesquisa.jpg" alt="" />
+            <div><h3>Pesquisas de mercado e eleitorais</h3><p>Análise de cenários e da opinião pública para identificar percepções e tendências, com insights estratégicos.</p></div></article>
+          <article class="servico revela"><img loading="lazy" src="./assets/imagens/servicos/web/otimizacao_de_processos.jpg" alt="" />
+            <div><h3>Otimização de processos</h3><p>Coleta e unificação de dados de múltiplas fontes, criando uma base centralizada para análises.</p></div></article>
+          <article class="servico revela"><img loading="lazy" src="./assets/imagens/servicos/web/experimeto_amostragem.jpg" alt="" />
+            <div><h3>Planejamento experimental e amostragem</h3><p>Definição de tamanhos amostrais e planejamento de experimentos.</p></div></article>
+          <article class="servico revela"><img loading="lazy" src="./assets/imagens/servicos/web/matematica_computacional.jpg" alt="" />
+            <div><h3>Matemática computacional</h3><p>Desenvolvimento de ferramentas matemáticas em Python, MATLAB, R e Wolfram.</p></div></article>
+          <article class="servico revela"><img loading="lazy" src="./assets/imagens/servicos/web/matematica_cursos.jpg" alt="" />
+            <div><h3>Cursos</h3><p>Cursos de tópicos de Matemática, como álgebra, geometria, estatística e probabilidade.</p></div></article>
+          <article class="servico revela"><img loading="lazy" src="./assets/imagens/servicos/web/oficinas_de_matematica.jpg" alt="" />
+            <div><h3>Oficinas de Matemática</h3><p>Jogos matemáticos para escolas e materiais interativos de cunho pedagógico.</p></div></article>
+          <article class="servico revela"><img loading="lazy" src="./assets/imagens/servicos/web/curso_para_discente.jpg" alt="" />
+            <div><h3>Capacitação de docentes</h3><p>Cursos para professores do ensino básico, com foco em novas metodologias e tecnologias.</p></div></article>
         </div>
       </div>
-      
-      <div class="contato-servicos">
-        <a href="https://wa.me/553432309450" target="_blank"><i class="fa-brands fa-whatsapp"></i>Entrar em contato</a>
+    </section>
+
+    <!-- ============ Nossos trabalhos ============ -->
+    <section class="secao" id="trabalhos">
+      <div class="container">
+        <div class="cabeca-secao revela">
+          <span class="rotulo">Portfólio</span>
+          <h2>Nossos trabalhos</h2>
+          <p>O que a Laplace já fez fora da sala de aula: minicursos, palestras, análises e dashboards.</p>
+        </div>
+        <div class="grade-tipos">
+          <a class="tipo-trab revela" href="./trabalhos/minicursos.html" style="--cor:var(--floresta)">
+            <span class="tipo-arte"><img src="./assets/imagens/pierre/pierre-calculando.webp" alt="" loading="lazy" /></span>
+            <span class="tipo-texto"><b>Minicursos</b><small>O que ensinamos, com fotos dos encontros</small></span>
+          </a>
+          <a class="tipo-trab revela" href="./trabalhos/palestras.html" style="--cor:var(--azul)">
+            <span class="tipo-arte"><img src="./assets/imagens/pierre/pierre-apresentando.webp" alt="" loading="lazy" /></span>
+            <span class="tipo-texto"><b>Palestras</b><small>Temas e resumo de cada apresentação</small></span>
+          </a>
+          <a class="tipo-trab revela" href="./analises/index.html" style="--cor:var(--petroleo)">
+            <span class="tipo-arte"><img src="./assets/imagens/pierre/pierre-pensando.webp" alt="" loading="lazy" /></span>
+            <span class="tipo-texto"><b>Análises</b><small>Estudos mensais com gráficos interativos</small></span>
+          </a>
+          <a class="tipo-trab revela" href="./trabalhos/dashboards.html" style="--cor:var(--oceano)">
+            <span class="tipo-arte"><img src="./assets/imagens/pierre/pierre-stonks.webp" alt="" loading="lazy" /></span>
+            <span class="tipo-texto"><b>Dashboards</b><small>Painéis públicos e depoimentos de clientes</small></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Análises (prévia) ============ -->
+    <section class="secao" id="analises" style="padding-top:0">
+      <div class="container">
+        <div class="cabeca-secao cabeca-secao--linha revela">
+          <div>
+            <span class="rotulo">Laplace Análises</span>
+            <h2>Análises do nosso time</h2>
+            <p>Todo mês, membros da Laplace exploram um tema com dados reais. Abra uma análise e interaja com os gráficos.</p>
+          </div>
+          <a class="btn btn--contorno" href="./analises/index.html">Ver todas as análises
+            <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="grade-analises" id="ultimas-analises">
+          <div class="vazio">Carregando análises…</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Copa & Dados ============ -->
+    <section class="secao" style="padding-top:0">
+      <div class="container">
+        <div class="copa revela">
+          <div>
+            <span class="rotulo rotulo--claro">Dashboard em destaque</span>
+            <h2>Copa &amp; Dados</h2>
+            <p>Aplicamos Estatística, Matemática Computacional e Ciência de Dados para analisar a Copa do Mundo, transformando números das partidas em informação estratégica e previsões.</p>
+            <div class="acoes">
+              <a class="btn btn--destaque" href="./trabalhos/dashboards.html#copa-e-dados">Explorar o dashboard</a>
+              <a class="btn btn--contorno-claro" href="./trabalhos/dashboards.html">Todos os dashboards</a>
+            </div>
+          </div>
+          <img class="copa-pierre" src="./assets/imagens/pierre/pierre-futebol.webp" alt="" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Chamada ============ -->
+    <section class="chamada" id="contato">
+      <div class="container">
+        <div class="revela">
+          <span class="rotulo rotulo--claro">Consultoria</span>
+          <h2 style="margin-top:10px">Sua empresa decide no achismo?</h2>
+          <p>A gente transforma os seus dados em decisões com pesquisa, análise e dashboards. Conte o seu desafio e montamos uma proposta.</p>
+        </div>
+        <img class="chamada-pierre" src="./assets/imagens/pierre/pierre-acenando.webp" alt="" />
+        <div class="acoes revela">
+          <a class="btn btn--destaque" href="https://wa.me/553432309450" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/></svg> Fale com a gente</a>
+          <a class="btn btn--contorno-claro" href="mailto:laplaceconsultoriaej@gmail.com"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg> Enviar e-mail</a>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="footer-container">
-      <div class="footer-section footer-sobre">
-        <h3>Laplace Consultoria</h3>
-        <p>Análise de dados e otimização de processos para transformar o seu negócio. Uma iniciativa de estudantes do IME/UFU.</p>
-      </div>
+  <!-- ============ Rodapé ============ -->
+  <footer class="rodape"></footer>
 
-      <div class="footer-section footer-contato">
-        <h3>Contato</h3>
-        <p><i class="fa-solid fa-map-marker-alt"></i> Uberlândia, MG - Brasil</p>
-        <p><i class="fa-solid fa-envelope"></i> laplaceconsultoriaej@gmail.com</p>
-        <p><i class="fa-brands fa-whatsapp"></i> (34) 3230-9450</p>
-      </div>
-
-      <div class="footer-section footer-redes">
-        <h3>Nossas Redes</h3>
-        <div class="social-icons">
-          <a href="https://www.linkedin.com/company/laplace-consultoria" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-          <a href="https://www.instagram.com/laplace.consultoria/" target="_blank" aria-label="Instagram"><i class="fa-brands fa-square-instagram"></i></a>
-        </div>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>&copy; 2025 Laplace Consultoria. Todos os direitos reservados.</p>
-    </div>
-  </footer>
-
-  <script src="./script.js"></script>
+  <script src="./analises/painel.js"></script>
+  <script src="./assets/js/site.js"></script>
+  <script>
+    LaplaceAnalises.listar().then(function (lista) {
+      LaplaceAnalises.renderizarCartoes(document.getElementById('ultimas-analises'), lista.slice(0, 3), './analises/index.html');
+    });
+  </script>
 </body>
 </html>
